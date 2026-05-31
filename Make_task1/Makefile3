@@ -7,7 +7,7 @@ main.o: main.c
 src1.o: src1.c
 	gcc -c $< -o $@
 
-src2.o: src2c
+src2.o: src2.c
 	gcc -c $< -o $@
 
 
