@@ -1,0 +1,2 @@
+app_task_11: *.c
+	gcc $^ -o $@

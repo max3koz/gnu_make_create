@@ -1,0 +1,25 @@
+all: clean app_task_2
+
+.PHONY: clean
+
+app_task_2: main.o src1.o src2.o src3.o
+	gcc main.o src1.o src2.o src3.o -o app_task_2
+
+main.o: main.c
+	gcc -c main.c -o main.o
+
+ifeq ($(BUILD_METHOD),include)
+include src1mk.mk
+include src2mk.mk
+include src3mk.mk
+else ifeq ($(BUILD_METHOD),make)
+src1.o:
+	make -f src1mk.mk
+src2.o:
+	make -f src2mk.mk
+src3.o:
+	make -f src3mk.mk
+endif
+
+clean:
+	rm -f *.o

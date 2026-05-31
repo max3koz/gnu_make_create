@@ -1,0 +1,13 @@
+app_task_13: main.o src1.o src2.o
+	gcc $^ -o $@
+
+main.o: main.c
+	gcc -c $< -o $@
+
+src1.o: src1.c
+	gcc -c $< -o $@
+
+src2.o: src2c
+	gcc -c $< -o $@
+
+
